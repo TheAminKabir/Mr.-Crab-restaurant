@@ -1,0 +1,19 @@
+{
+  "project": "Krusty Rush",
+  "spec_version": "1.0",
+  "language": "Persian with English technical identifiers",
+  "source_basis": "VR 2 Project.pdf — 4 pages",
+  "document_count": 10,
+  "documents": [
+    "00_README_START_HERE.md",
+    "01_MINI_GDD.md",
+    "02_WORLD_LAYOUT_AND_PIXEL_ART.md",
+    "03_GAMEPLAY_SYSTEMS.md",
+    "04_UI_UX_SPEC.md",
+    "05_TECHNICAL_DESIGN.md",
+    "06_DATA_AND_BALANCE.md",
+    "07_IMPLEMENTATION_AND_QA.md",
+    "08_ASSIGNMENT_TRACEABILITY.md",
+    "09_CODEX_MASTER_PROMPT.md"
+  ]
+}
