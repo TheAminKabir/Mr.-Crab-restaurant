@@ -6,6 +6,8 @@ namespace KrustyRush
     {
         [SerializeField] string actionName;
         [SerializeField] SpriteRenderer station;
+        public StationType kind;
+        public ServiceUI service;
         float highlightUntil;
 
         public Vector2 InteractionPoint => transform.position;
@@ -14,6 +16,7 @@ namespace KrustyRush
 
         public void Interact()
         {
+            if (service) service.Open(kind);
             highlightUntil = Time.time + 0.45f;
             station.color = new Color(0.52f, 1f, 0.75f);
         }

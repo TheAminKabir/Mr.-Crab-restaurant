@@ -12,6 +12,8 @@ namespace KrustyRush
         PlayerInputReader input;
         PlayerController player;
         IInteractable current;
+        string previousPrompt;
+        public bool InRange => current!=null;
 
         public event Action<string> PromptChanged;
         public event Action<string> Activated;
@@ -24,16 +26,18 @@ namespace KrustyRush
 
         void LateUpdate()
         {
-            IInteractable next = FindNearest();
-            if (next != current)
+            if (Time.timeScale==0) return;
+            IInteractable next = player.Blocked ? null : FindNearest();
+            if (next != current || next?.Prompt != previousPrompt)
             {
                 current = next;
-                PromptChanged?.Invoke(current?.Prompt);
+                previousPrompt = current?.Prompt;
+                PromptChanged?.Invoke(previousPrompt);
             }
-            if (current != null && input.InteractPressed)
+            if (current != null && player.CanInteract && input.InteractPressed)
             {
                 current.Interact();
-                Activated?.Invoke(current.Prompt);
+                Activated?.Invoke(previousPrompt);
             }
         }
 

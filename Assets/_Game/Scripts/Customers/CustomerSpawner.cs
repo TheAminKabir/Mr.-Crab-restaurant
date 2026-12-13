@@ -13,6 +13,10 @@ namespace KrustyRush
         int nextId = 1;
         float nextSpawn;
         public int ActiveCount { get; private set; }
+        public void Configure(LevelConfigSO level) => config=level;
+#if PHASE3_VALIDATION
+        internal CustomerController TestPrefab => prefab;
+#endif
 
         void Start()
         {
@@ -32,6 +36,7 @@ namespace KrustyRush
 
             int type = Random.Range(0,patienceFactors.Length);
             var customer = Instantiate(prefab,customersRuntime);
+            DinerAudio.Play(Cue.Door);
             customer.Initialize(nextId++, seats, seat, orders, type, config.ChooseFood(),
                 config.basePatience * patienceFactors[type]);
             customer.Exited += OnExit;

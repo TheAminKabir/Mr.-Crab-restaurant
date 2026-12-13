@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 957d2c70494921e49a9d0637f5fcdfe0, type: 3}
+  m_Name: Soda
+  m_EditorClassIdentifier: 
+  food: 2
+  displayName: Kelp Soda
+  icon: {fileID: 21300000, guid: 7c75d2300db25bb468e5c5fcc201edbc, type: 3}
+  station: 4
+  items:
+  - ingredient: {fileID: 11400000, guid: 0c50e5dc8d561714f8ab871f88017bab, type: 2}
+    count: 1
+  - ingredient: {fileID: 11400000, guid: 87a2ef7ff78ec984ab36d98164f0af90, type: 2}
+    count: 1
+  duration: 1.5
+  price: 8
+  unlockLevel: 3

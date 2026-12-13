@@ -8,6 +8,7 @@ namespace KrustyRush
         Camera view;
         int width;
         int height;
+        Rect safe;
 
         void Awake()
         {
@@ -17,7 +18,7 @@ namespace KrustyRush
 
         void Update()
         {
-            if (Screen.width != width || Screen.height != height)
+            if (Screen.width != width || Screen.height != height || Screen.safeArea!=safe)
                 Fit();
         }
 
@@ -27,10 +28,11 @@ namespace KrustyRush
             height = Screen.height;
             if (width <= 0 || height <= 0) return;
 
-            float ratio = (width / (float)height) / (640f / 360f);
-            float w = Mathf.Min(1, 1 / ratio);
-            float h = Mathf.Min(1, ratio);
-            view.rect = new Rect((1 - w) / 2, (1 - h) / 2, w, h);
+            safe=Screen.safeArea;
+            var area=safe.width>0 && safe.height>0 ? safe : new Rect(0,0,width,height);
+            float scale=Mathf.Min(area.width/640f,area.height/360f);
+            view.rect=new Rect((area.center.x-320*scale)/width,(area.center.y-180*scale)/height,
+                640*scale/width,360*scale/height);
             view.aspect = 640f / 360f;
         }
     }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace KrustyRush
 {
-    public enum CustomerState { Entering, WalkingToSeat, WaitingForOrder, WaitingForFood, LeavingAngry }
+    public enum CustomerState { Entering, WalkingToSeat, WaitingForOrder, WaitingForFood, LeavingAngry, LeavingHappy }
 
     public sealed class CustomerController : MonoBehaviour, IInteractable
     {
@@ -27,18 +27,19 @@ namespace KrustyRush
 
         public Sprite Icon => view.Icon;
         public Vector2 InteractionPoint => transform.TransformPoint(interaction.offset);
-        public string Prompt => "Take Order";
-        public bool CanInteract => orders && State == CustomerState.WaitingForOrder;
+        public string Prompt => orders.Carrying ? "Deliver T"+orders.Carried.SeatId : "Take Order";
+        public bool CanInteract => orders && Waiting && (orders.Carrying || State == CustomerState.WaitingForOrder);
 
         public void Interact()
         {
-            if (CanInteract) orders.Accept(this);
+            if (!CanInteract) return;
+            if (orders.Carrying) orders.TryDeliver(this);
+            else orders.Accept(this);
         }
 
         internal void MarkAccepted()
         {
             State = CustomerState.WaitingForFood;
-            interaction.enabled = false;
         }
 
         public void Initialize(int id, SeatManager manager, int seat, OrderManager orderManager, int type, Food food, float duration)
@@ -62,7 +63,7 @@ namespace KrustyRush
             if (Waiting)
             {
                 Patience = Mathf.Max(0,Patience-Time.deltaTime);
-                if (Patience == 0) Leave();
+                if (Patience == 0) Leave(false);
                 return;
             }
 
@@ -74,7 +75,7 @@ namespace KrustyRush
             Vector3 destination = route.GetChild(waypoint).position;
             transform.position = Vector3.MoveTowards(transform.position,destination,walkSpeed*Time.deltaTime);
             if (transform.position != destination) return;
-            if (State == CustomerState.LeavingAngry)
+            if (State == CustomerState.LeavingAngry || State == CustomerState.LeavingHappy)
             {
                 if (waypoint == 0)
                 {
@@ -95,12 +96,13 @@ namespace KrustyRush
             else waypoint++;
         }
 
-        void Leave()
+        internal void Leave(bool served)
         {
-            State = CustomerState.LeavingAngry;
+            if (!Waiting) return;
+            State = served ? CustomerState.LeavingHappy : CustomerState.LeavingAngry;
             seats.Release(Seat,Id);
             interaction.enabled = false;
-            if (orders) orders.Cancel(Id);
+            if (!served && orders) orders.Cancel(Id);
             waypoint = route.childCount-2;
         }
 

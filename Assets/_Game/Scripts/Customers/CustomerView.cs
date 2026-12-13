@@ -27,6 +27,10 @@ namespace KrustyRush
             Vector3 p = customer.transform.position;
             int y = Mathf.RoundToInt(p.y*16);
             transform.position = new Vector3(Mathf.Round(p.x*16)/16,y/16f,0);
+            float phase=Time.time*(customer.Waiting ? 3f : 12f)+customer.Id;
+            float bounce=customer.Waiting ? Mathf.Sin(phase)*.5f : Mathf.Abs(Mathf.Sin(phase))*2;
+            actor.transform.localPosition=Vector3.up*(Mathf.Round(bounce)/16);
+            bubble.transform.localPosition=Vector3.up*((36+Mathf.Round(Mathf.Sin(phase)))/16);
             actor.sortingOrder = 192-y;
             bubble.SetActive(customer.State == CustomerState.WaitingForOrder);
             meter.SetActive(customer.Waiting);

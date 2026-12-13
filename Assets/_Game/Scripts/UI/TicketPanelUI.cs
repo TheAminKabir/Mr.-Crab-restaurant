@@ -34,7 +34,8 @@ namespace KrustyRush
                 slot.panel.SetActive(occupied);
                 if (!occupied) continue;
                 var order = orders.Tickets[i];
-                slot.title.text = $"T{order.SeatId}   {order.Status}";
+                string state = order.Status==OrderStatus.IngredientsSelected ? "Prepped" : order.Status.ToString();
+                slot.title.text = $"T{order.SeatId}   {state}";
                 slot.icon.sprite = order.Customer.Icon;
             }
         }

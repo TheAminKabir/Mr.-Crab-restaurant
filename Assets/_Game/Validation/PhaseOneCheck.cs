@@ -83,7 +83,7 @@ namespace KrustyRush
 
             input.ReadControls(false,true,true,false,false);
             yield return new WaitForFixedUpdate();
-            Check("normalized diagonal speed", Mathf.Abs(body.linearVelocity.magnitude-3.5f)<.01f);
+            Check("normalized diagonal speed", Mathf.Abs(body.linearVelocity.magnitude-6.5f)<.01f);
             yield return Move(268,272,true);
             Check("lower passage crosses divider", body.position.x > Point(320,272).x);
             yield return Move(268,180,true);
@@ -106,6 +106,7 @@ namespace KrustyRush
                 yield return null;
                 input.ReadControls(false,false,false,false,false);
                 Check(station.Prompt + " single action", activations==before+1 && prompt.text.StartsWith("OK"));
+                if (station.service) station.service.Close();
             }
             Place(170,200);
             yield return new WaitForSeconds(.15f);

@@ -12,6 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e2b40a4b7708a414aba138552d17a5da, type: 3}
   m_Name: Shift03
   m_EditorClassIdentifier: 
+  levelNumber: 3
+  timeLimit: 80
+  targetOrders: 5
+  reward: Improved grill   /   10% faster burgers
+  supplyCostMultiplier: 1
+  timingSpeedMultiplier: 1
+  improvedGrill: 0
   firstDelay: 2
   spawnInterval: 9
   maxActiveCustomers: 3

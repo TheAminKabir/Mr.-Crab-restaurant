@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4984fb4b4e11a642ae4ad646f662740, type: 3}
+  m_Name: FriesPack
+  m_EditorClassIdentifier: 
+  food: 1
+  icon: {fileID: 21300000, guid: b93e1739fcb69924889711ec06203113, type: 3}
+  cost: 12
+  unlockLevel: 2
+  items:
+  - ingredient: {fileID: 11400000, guid: d29fc6ba5ae59bf4f87ea7f9bf14b555, type: 2}
+    count: 6
+  - ingredient: {fileID: 11400000, guid: b16a59bb3b0c4b440b6e85e1e7f3ce4a, type: 2}
+    count: 3
